@@ -35,6 +35,35 @@ function Digest([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA
 foreach($file in @($installer,$portable,$sumsFile,$exe)){
   Assert-OK (Test-Path -LiteralPath $file -PathType Leaf) "Missing file: $file"
 }
+function Confirm-PublicFeed([string]$Repository,[string]$ExpectedTag,[hashtable]$KnownAssets) {
+  $expectedUrl="https://github.com/$Repository/releases/tag/$ExpectedTag"
+  $feedUri="https://api.github.com/repos/$Repository/releases?per_page=10"
+  $lastIssue='Not yet returned by anonymous feed'
+  for($attempt=1;$attempt -le 8;$attempt++){
+    try {
+      # GET the exact URL read by the application (no auth / temporary bypass query).
+      $apiResponse=Invoke-RestMethod -Uri $feedUri -UserAgent 'Pipqu-release-verification' -TimeoutSec 12 -Headers @{'X-GitHub-Api-Version'='2022-11-28'}
+      $matchCount=0
+      foreach($candidate in $apiResponse){
+        if($candidate.tag_name -cne $ExpectedTag){continue}
+        $matchCount++
+        Assert-OK (!$candidate.draft -and $candidate.prerelease -and $candidate.html_url -ceq $expectedUrl) 'Public release flags or URL mismatch'
+        $remoteNames=@{}
+        foreach($asset in $candidate.assets){
+          Assert-OK ($asset.name -cin $KnownAssets.Keys -and !$remoteNames.ContainsKey($asset.name) -and $asset.digest -ceq $KnownAssets[$asset.name] -and $asset.state -ceq 'uploaded' -and $asset.size -gt 0 -and $asset.browser_download_url -ceq "https://github.com/$Repository/releases/download/$ExpectedTag/$($asset.name)") "Public asset mismatch: $($asset.name)"
+          $remoteNames[$asset.name]=$true
+        }
+        Assert-OK ($remoteNames.Count -eq $KnownAssets.Count) 'Public feed does not yet contain all expected assets'
+      }
+      Assert-OK ($matchCount -eq 1) 'Expected tagged release not yet uniquely visible on public updater feed'
+      return $expectedUrl
+    } catch {
+      $lastIssue=$_.Exception.Message
+      if($attempt -lt 8){Start-Sleep -Seconds 12}
+    }
+  }
+  throw "Release may already be public; do NOT republish. Check $expectedUrl and retry read-only verification. Last check: $lastIssue"
+}
 $files=@($installer,$portable,$exe)
 foreach($path in @($installer,$exe)){
   $p=(Get-Item -LiteralPath $path).VersionInfo
@@ -97,12 +126,7 @@ foreach($a in $draft.assets){
   Assert-OK (($a.name -cin $expected.Keys) -and $a.digest -ceq $expected[$a.name] -and $a.size -gt 0) "Remote digest mismatch: $($a.name)"
 }
 Invoke-GhCli -Arguments @('release','edit',$tag,'--repo',$repo,'--draft=false') | Out-Null
-$resp=Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=10" -UserAgent 'Pipqu-release-verification' -Headers @{'X-GitHub-Api-Version'='2022-11-28'}
-$live=@($resp | Where-Object tag_name -CEQ $tag)
-Assert-OK ($live.Count -eq 1 -and !$live[0].draft -and $live[0].prerelease -and $live[0].html_url -ceq "https://github.com/$repo/releases/tag/$tag") 'Public updater feed not yet verified; check again without republishing'
-foreach($a in $live[0].assets){
-  Assert-OK ($a.name -cin $expected.Keys -and $a.digest -ceq $expected[$a.name] -and $a.state -ceq 'uploaded' -and $a.browser_download_url -ceq "https://github.com/$repo/releases/download/$tag/$($a.name)") 'Public asset mismatch'
-}
-Assert-OK ($live[0].assets.Count -eq 3) 'Public asset count mismatch'
-Write-Host "Published and verified: $($live[0].html_url)"
+# Public release feeds can briefly serve cached content just after publication.
+$publishedUrl=Confirm-PublicFeed -Repository $repo -ExpectedTag $tag -KnownAssets $expected
+Write-Host "Published and verified: $publishedUrl"
 
