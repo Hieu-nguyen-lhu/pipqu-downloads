@@ -1,0 +1,19 @@
+Pipqu 0.9.4 Beta • Quyền riêng tư
+
+Mic tắt khi khởi động mới. Khi bạn bật mic hoặc bắt đầu cân chỉnh, ứng dụng dùng bộ đệm âm thanh trong RAM để đo âm lượng. Không lưu bản ghi, gửi âm thanh, dùng webcam hay yêu cầu tài khoản. Nhấn giữ để nói chỉ giới hạn phản ứng của Pipqu. Tắt mic bằng nút Tắt mic để ngừng thu. Ứng dụng khác có thể vẫn thu âm độc lập.
+
+Pipqu lưu mã nhận dạng và tên thiết bị đã chọn, phím tắt, ngưỡng, vị trí và tùy chọn trong %LOCALAPPDATA%\Pipqu. Nếu chưa có overlay.txt, Pipqu thử đọc vị trí đã lưu từ QuytLive. Khi gặp lỗi Rust nghiêm trọng, ứng dụng có thể ghi phiên bản và vị trí mã nguồn trong last-error.txt. Không tự gửi báo cáo lỗi. Bạn có thể xóa thư mục cấu hình khi ứng dụng đã thoát.
+
+Phím tắt toàn cục được đăng ký với Windows. Chế độ nhấn giữ kiểm tra trạng thái phím được chọn. Bật Mở cùng Windows ghi mục Pipqu vào Run của tài khoản hiện tại. Chức năng Sao chép ghi tên nguồn vào clipboard. Pipqu mặc định kiểm tra một lần khi mở ứng dụng bằng HTTPS tới kho phát hành công khai Hieu-nguyen-lhu/pipqu-downloads trên GitHub. GitHub nhận thông tin kết nối thông thường như địa chỉ IP và User-Agent Pipqu-update. Pipqu không gửi âm thanh, tên thiết bị, cấu hình, ID riêng, tài khoản hoặc số liệu sử dụng. Có thể tắt kiểm tra tự động tại Cài đặt → Giới thiệu và kiểm tra thủ công khi muốn. Pipqu không tự tải hoặc chạy gói cập nhật; chỉ mở trang phát hành nếu bạn nhấn Tải cập nhật. Các nền tảng phát trực tiếp có quy định riêng.
+
+Góp ý và ủng hộ là tùy chọn. Chỉ khi bấm nút sao chép, Pipqu mới ghi mẫu góp ý hoặc số tài khoản của người nhận vào clipboard. QR được nhúng trong ứng dụng, không cần mạng để xem. Pipqu không nhận thông tin ngân hàng của người dùng, không xử lý thanh toán và không tự gửi góp ý, hình ảnh hay nhật ký. Bấm mở GitHub mới mở trình duyệt; bạn tự chọn gửi hay không.
+
+English – Privacy
+
+On a fresh launch, the microphone is off. When you enable or calibrate it, Pipqu measures volume in memory. Pipqu does not record or upload audio, use a webcam, or require an account. Push-to-talk controls avatar response; turn the microphone off to stop capture in Pipqu. Other applications may still capture audio independently.
+
+Preferences, the chosen audio device, hotkeys, output position and limited local crash diagnostics are kept on your PC in %LOCALAPPDATA%\Pipqu. Pipqu can read an older QuytLive output position if its own is missing. Windows handles registered hotkeys, and optional startup changes the current user’s Run setting.
+
+When automatic update checks are enabled, Pipqu makes one HTTPS request at startup to the official Hieu-nguyen-lhu/pipqu-downloads release feed. GitHub receives normal connection metadata, such as your IP address and the Pipqu-update user agent. No private identifier, audio, device information or usage statistics are sent. You can turn checks off, check manually, or dismiss an update. Pipqu does not download or execute installers automatically.
+
+Feedback and donations are optional. The bank QR is embedded and can be viewed offline. Pipqu does not process payments, access your banking details, or submit screenshots, logs or feedback automatically. Copy buttons write only the selected public account number, source name, or feedback template to the clipboard. Visiting GitHub requires an explicit click; review and send the report yourself.

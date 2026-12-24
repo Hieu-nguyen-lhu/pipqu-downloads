@@ -1,0 +1,54 @@
+# Pipqu 0.9.5 Beta • Windows x64
+
+Pipqu là ứng dụng Rust điều khiển nhân vật bằng độ lớn âm thanh. Hãy thoát Quýt Live trước khi mở Pipqu để giải phóng phím tắt. Bản portable chạy trực tiếp từ Pipqu.exe. Bản cài đặt tạo lối tắt cho tài khoản Windows hiện tại. Hai bản dùng chung cấu hình và chỉ mở một phòng phát cùng lúc.
+
+## Ngôn ngữ và trợ giúp · Language and help
+
+Mở **Cài đặt** bằng biểu tượng bánh răng cạnh nút **VI / EN**. Hướng dẫn thiết lập OBS nằm trong **Cài đặt → Kết nối**.
+
+Ở góc trên bên phải, chọn **VI / EN** để đổi ngôn ngữ tại chỗ, biểu tượng mặt trời/mặt trăng để đổi giao diện, hoặc **?** để xem lại hướng dẫn. Trong hướng dẫn đầu tiên, bạn cũng có thể đổi ngôn ngữ ngay trên thẻ hướng dẫn.
+
+**English quick start.** Choose **VI / EN** in the top-right corner, or in the first-run guide. Use **Next** to walk through the five steps; use **?** or **F1** to replay them. Choose your microphone explicitly in Audio; check its signal before going live. Show the output window and add it as a window capture in your streaming software; add sound separately. **Feedback** can copy a report template or open GitHub in your browser, but never sends anything automatically. **Donate** shows the optional QR locally. The update prompt opens a release page only if you choose to download. Use a trusted official release; this test build is not a Microsoft Store release.
+
+## Lần đầu sử dụng
+
+1. Khi mở lần đầu, Pipqu chỉ từng vùng trong 5 bước: xem trước, mic, cửa sổ phát, phím tắt và khay hệ thống. Bấm **Tiếp theo** hay **Quay lại** để di chuyển. **Hoàn tất** hoặc **Bỏ qua** sẽ ghi nhớ lựa chọn. Nếu chỉ đóng bằng **×** hoặc **Esc**, lần mở sau vẫn còn hướng dẫn. Mở lại bất cứ lúc nào bằng **?** hoặc **F1**.
+2. Thử đổi biểu cảm trong phòng phát khi mic còn tắt. Ở **Âm thanh**, chọn thiết bị rồi bật mic hoặc chủ động bắt đầu cân chỉnh. Im lặng 2 giây, sau đó nói bình thường 3 giây. Xem thanh tín hiệu trước khi phát. Việc mở hướng dẫn không tự bật mic, mở cửa sổ phát hay ghi âm.
+3. Hai mic trùng tên được đánh số để phân biệt; Pipqu ghi nhớ thiết bị bạn chọn, không tự chuyển sang mic cùng tên khác. Nếu nâng cấp từ bản chỉ lưu tên mic, hãy chọn lại đúng thiết bị một lần. Khi thiết bị rời máy, bạn có thể cắm lại, chọn mic khác hoặc hủy chờ. Nếu Windows chặn mic, cấp quyền cho ứng dụng desktop rồi thử lại. Mic cần hỗ trợ PCM 48 kHz mono.
+4. Mở **Cửa sổ phát**, chọn nền trong suốt, xanh lá hoặc xanh dương. Kéo cửa sổ đến vị trí cần đặt rồi khóa để chuột đi xuyên. Muốn thay kích thước, nhập số pixel từ 128 đến 768 rồi nhấn Enter; Esc hủy nhập. Các nền tảng phát cần tự thêm hình và âm thanh riêng theo hướng dẫn bên dưới.
+
+## Kiểm tra cảnh OBS trước buổi phát
+
+- **Chọn đúng hình.** Trong phòng Pipqu, “Xem trước” là hình chỉ để bạn nhìn. Bấm **Mở cửa sổ phát**. Trong OBS thêm **Window Capture** tại **Nguồn (+)** rồi chọn cửa sổ **Pipqu • Output**, không phải bảng **Pipqu**. Có thể chép tên ở **Cài đặt → Cửa sổ phát → Sao chép tên cửa sổ**. Tên này không đổi khi bạn đổi nhân vật hoặc mở lại Pipqu.
+- **Khi mở lại.** Mở cửa sổ phát trong Pipqu trước. Để OBS không chọn nhầm bảng điều khiển, đặt **Window Match Priority → Window title must match** trong thuộc tính nguồn. Nếu nguồn vẫn trống, chọn lại **Pipqu • Output**. Tắt **Capture Cursor** nếu không cần hiện chuột. Khi nền đen, thử nền xanh lá/xanh dương ở Pipqu rồi thêm **Chroma Key** đúng màu trong OBS.
+- **Thêm tiếng riêng.** Pipqu không chuyển âm thanh sang OBS. Dùng mic đã có ở **Mic/Aux** hoặc thêm một **Audio Input Capture** cho cảnh. Không thêm cùng mic cả hai nơi để tránh tiếng vọng. Phím **Ẩn nhanh** chỉ tắt mic Pipqu và ẩn cửa sổ phát. Muốn ngừng thu tiếng hoặc bảo đảm không còn hiển thị hình trong bản ghi, tắt chính nguồn tương ứng trong OBS.
+- **Ghi thử, không cần phát trực tiếp.** Ghi cục bộ 10 giây trong OBS: nói một câu, đổi biểu cảm, rồi dừng ghi và mở file. Kiểm tra đúng nhân vật, nền không bị đen, khung hình không bị cắt và giọng không bị mất hoặc lặp. Pipqu không theo dõi OBS đang ghi hay phát.
+- **Cửa sổ không kéo được?** Khi khóa, chuột đi xuyên qua đầu ra. Trong bảng Pipqu chọn **Cài đặt → Cửa sổ phát → Mở khóa**. Nếu bảng đã ẩn, bấm biểu tượng Pipqu ở khay Windows hoặc mở lại EXE. Chuột phải biểu tượng → **Cài đặt cửa sổ phát…** để đi thẳng đến nút mở khóa.
+
+Tài liệu OBS: [chụp cửa sổ](https://obsproject.com/kb/window-capture-sources) · [nguồn micro](https://obsproject.com/kb/audio-sources).
+
+## Điều khiển
+
+Ctrl + Alt + F1 đến F12 lần lượt kích hoạt các ô biểu cảm trong phòng phát. Ctrl + Alt + M bật/tắt mic Pipqu, O bật/tắt đầu ra, H tắt mic Pipqu và ẩn đầu ra. Những phím này không tắt micro của OBS, Discord hay Windows. Đổi phím cuối tại Cài đặt → Phím tắt. Nếu thấy Phím bận, chọn phím khác hoặc thoát ứng dụng đang giữ phím. Tab và Shift + Tab chuyển mục. Enter hoặc Space để chọn, các phím mũi tên chỉnh thanh kéo. Esc về phòng phát.
+
+Nhấn giữ để nói dùng Ctrl phải hoặc Alt trái. Pipqu vẫn đo mức tín hiệu khi mic đang bật. Cổng chống ồn giảm kích hoạt bởi âm ngắn, không xử lý luồng âm thanh phát ra ngoài. Tắt cổng nếu bị bỏ sót âm ngắn.
+Chế độ Tiết kiệm giảm tốc độ cập nhật. Mức FPS là mục tiêu, tùy thiết bị. Khi bật mic, ứng dụng có thể kiểm tra âm thanh thường xuyên hơn để giảm độ trễ.
+
+## Khay hệ thống
+
+Bấm X để ẩn bảng điều khiển. Khi còn cửa sổ phát, mic và hoạt ảnh tiếp tục chạy. Khi ẩn cả hai, Pipqu nhả mic, giải phóng phím tắt và ngủ. Bấm icon quả quýt để khôi phục, hoặc mở lại EXE. Nếu mic đã bật trước khi ngủ, Pipqu thử mở lại. Bấm chuột phải vào icon rồi chọn Thoát hoàn toàn. Có thể thay đổi hành vi nút X trong Hệ thống.
+
+## Góp ý và ủng hộ
+
+Bấm **Góp ý** ở đầu cửa sổ để sao chép mẫu mô tả lỗi hoặc đề xuất. **Mở GitHub để góp ý** chỉ mở trang của dự án trong trình duyệt; bạn chọn nội dung và tự gửi. Khi kênh GitHub chưa được công bố, nút sao chép mẫu vẫn dùng được. Pipqu không đính kèm cấu hình, ảnh hay nhật ký.
+
+**Ủng hộ** là tùy chọn, không mở khóa tính năng. Hộp này hiển thị mã QR của tác giả và có nút sao chép số tài khoản nếu máy ảnh không đọc được mã. Nếu tự chọn ủng hộ, hãy kiểm tra người nhận và số tiền trong ứng dụng ngân hàng của bạn. Pipqu không mở ứng dụng ngân hàng hoặc khởi tạo giao dịch. Nhấn **Esc** hoặc **Đóng** để trở về.
+
+## Cập nhật và hỗ trợ
+
+Pipqu kiểm tra metadata phát hành khi mở ứng dụng (một kết nối HTTPS tới repo công khai `Hieu-nguyen-lhu/pipqu-downloads` trên GitHub). Không dùng tài khoản/token, không gửi dữ liệu mic, avatar, cấu hình hoặc telemetry. Có thể tắt kiểm tra tự động ở **Cài đặt → Giới thiệu**, hoặc bấm **Kiểm tra cập nhật** để kiểm tra thủ công. Bản beta cho phép nhận cả bản beta lẫn ổn định mới hơn. Không hiện thông báo nếu không có mạng hoặc chưa có bản phát hành; không ngắt khi đang mở cửa sổ phát hoặc bật mic.
+
+Nếu có bản chính thức mới hơn có gói Windows, Pipqu sẽ hỏi khi bảng điều khiển đang mở và bạn không dùng hướng dẫn hay đang phát. Chọn **Tải cập nhật** để mở trang phát hành GitHub, hoặc **Để sau**. Không tự tải, cài hoặc khởi động lại. Hãy kiểm tra địa chỉ phát hành, nguồn và mã SHA-256 do nhà phát hành công bố trước khi dùng. Thoát Pipqu rồi cài bản mới hoặc thay EXE portable. Để quay lại, dùng bản trước đã lưu.
+
+Nếu gặp lỗi, ghi lại phiên bản Windows, bước tái hiện, chế độ nền và thông báo lỗi. Nếu có last-error.txt, xem nội dung trước khi tự chia sẻ. Gỡ bản cài qua Settings → Apps. Với bản portable, tắt Mở cùng Windows rồi xóa EXE. Thư mục cấu hình nằm tại %LOCALAPPDATA%\Pipqu.
+
