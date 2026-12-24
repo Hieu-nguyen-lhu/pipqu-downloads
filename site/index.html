@@ -1,9 +1,82 @@
 <!doctype html>
-<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pipqu · Bật mic, lên sóng</title><link rel="icon" href="media/Pipqu.ico">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff8f2;color:#30213c;font:17px/1.58 'Segoe UI',sans-serif}header,main,footer{max-width:1190px;margin:auto;padding:0 34px}header,nav,.name,footer,.tabs,.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}header,footer{justify-content:space-between;padding-block:25px;border-bottom:1px solid #ecdeda}a{color:#923657;font-weight:600;text-underline-offset:5px}.name{font-size:30px;letter-spacing:-1px;font-weight:800;gap:12px;color:inherit;text-decoration:none}.hero{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;min-height:640px;padding:55px 0}h1{font-size:clamp(55px,5.9vw,86px);letter-spacing:-.058em;line-height:1.08;margin:22px 0}h1 em{color:#b32b59;font-style:normal}p{max-width:46ch;color:#66566a}.actions{gap:14px;margin:28px 0 15px}.primary{padding:14px 23px;background:#ad2855;color:white;text-decoration:none;border-radius:16px;box-shadow:0 4px #781638}.primary:hover{background:#95234a}.eyebrow{font-size:13px;font-weight:700;color:#92425b;letter-spacing:.09em;text-transform:uppercase}small{font-size:14px;color:#685568}.preview{position:relative}.preview:before{content:'';position:absolute;inset:-22px -12px 58px -14px;background:#ffcba9;border-radius:30px;transform:rotate(-4deg);z-index:-1}.preview img,video{width:100%;display:block;border-radius:18px;box-shadow:0 18px 48px #5b294021}.tabs{gap:5px;justify-content:center;margin-top:23px}button{font:600 14px 'Segoe UI';cursor:pointer;background:transparent;color:#654259;padding:10px 14px;border:none;border-radius:24px}button[aria-pressed=true],button:hover{background:#f8d8d7;color:#932346}section{padding:45px 0}h2{font-size:36px;line-height:1.2;letter-spacing:-1.3px}#demo{display:grid;grid-template-columns:54% 40%;gap:6%;align-items:center;border-block:1px solid #ecdeda}details{padding:17px 0;border-bottom:1px solid #ecdeda}details p{max-width:75ch}summary{font-weight:600;cursor:pointer}footer{font-size:14px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7e56dc}
 @media(max-width:850px){.hero,#demo{grid-template-columns:minmax(0,1fr);gap:46px}.hero{padding-top:30px}header,main,footer{padding-inline:22px}nav{font-size:14px;gap:15px}.preview:before{inset:-12px -6px 55px;transform:rotate(-2deg)}header{gap:14px}.hero>*{min-width:0}.tabs{gap:0}button{padding:10px}h2{font-size:30px}}
+/* Responsive composition. This block is deliberately scoped away from the approved desktop design. */
+.open-shot { display:none }
+@media (min-width:851px) {
+  #demo>video { grid-column:1; grid-row:1 }
+  #demo>.demo-copy { grid-column:2; grid-row:1 }
+}
+@media (max-width:850px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-width:1024px) {
+  :root { --page-gutter:clamp(16px,4.6vw,28px); }
+  header,main,footer { padding-inline:max(var(--page-gutter), env(safe-area-inset-left)); }
+  /* Keep the content inside both safe edges in landscape. */
+  header,main,footer { padding-right:max(var(--page-gutter), env(safe-area-inset-right)); }
+  body { font-size:16px; line-height:1.58; -webkit-text-size-adjust:100%; }
+  header { padding-block:calc(12px + env(safe-area-inset-top)) 12px; gap:10px; }
+  .name { font-size:27px; gap:10px; min-height:44px; }
+  .name img { width:40px; height:40px; }
+  header nav { gap:8px; font-size:14px; }
+  header nav a,footer nav a { display:flex; align-items:center; min-width:0; min-height:44px; }
+  header nav a { padding-inline:9px; }
+  .hero { min-height:0; padding:30px 0 36px; gap:28px; }
+  .hero>* { min-width:0; }
+  h1 { font-size:clamp(42px,11vw,64px); margin:14px 0 12px; letter-spacing:-.048em; }
+  .hero p { margin:0; }
+  .actions { display:grid; grid-template-columns:minmax(0,1.26fr) minmax(0,1fr); gap:10px; margin:20px 0 12px; }
+  .actions a { display:flex; min-width:0; min-height:48px; align-items:center; justify-content:center; text-align:center; padding:10px 8px; line-height:1.25; font-size:15px; border-radius:14px; }
+  .actions .primary { border:1px solid #ad2855; box-shadow:0 3px #781638; }
+  .actions #portable { text-decoration:none; border:1px solid #d7a4b8; background:#fffaf7; }
+  .actions #portable:hover { background:#f8d8d7; }
+  small { font-size:13px; line-height:1.45; }
+  #package-note { display:block; }
+  .preview:before { inset:auto -4px auto; top:-7px; aspect-ratio:960/704; border-radius:22px; transform:rotate(-2deg); }
+  .preview img,video { border-radius:14px; }
+  .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
+  .tabs button { min-width:0; min-height:44px; padding:9px 6px; border:1px solid #e4ccc9; border-radius:13px; line-height:1.2; background:#fffaf7; }
+  .tabs button[aria-pressed=true] { background:#f8d8d7; border-color:#ce9bb1; color:#932346; }
+  .open-shot { display:flex; width:max-content; max-width:100%; margin-left:auto; min-height:44px; align-items:center; padding:5px 3px; font-size:13px; }
+  section { padding-block:32px; }
+  h2 { font-size:clamp(26px,6.6vw,32px); margin:0 0 12px; letter-spacing:-.035em; line-height:1.2; }
+  #demo { grid-template-columns:minmax(0,1fr); gap:18px; align-items:start; }
+  #demo>.demo-copy { grid-column:1; grid-row:1; min-width:0; }
+  #demo>video { grid-column:1; grid-row:2; min-width:0; width:100%; height:auto; aspect-ratio:8/5; object-fit:contain; background:#292036; }
+  .demo-copy h2 { margin:8px 0 12px; }
+  .demo-copy p { margin:0 0 10px; }
+  #faq details { padding:0; }
+  summary { min-height:44px; padding:12px 0; line-height:1.45; }
+  details p { margin:0 0 14px; }
+  footer { flex-direction:column; align-items:flex-start; padding-block:20px calc(28px + env(safe-area-inset-bottom)); gap:10px; }
+  footer>span { font-weight:600; }
+  footer nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:6px 12px; }
+  footer nav a { padding:4px 0; }
+  a:focus-visible,button:focus-visible,summary:focus-visible { outline-offset:2px; }
+}
+@media (max-width:600px) {
+  header { flex-direction:column; align-items:flex-start; }
+  header nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+  header nav a { justify-content:center; padding-inline:3px; }
+  header nav a:first-child { justify-content:flex-start; padding-inline:0; }
+  header nav a:last-child { justify-content:flex-end; padding-inline:0; }
+}
+@media (min-width:601px) and (max-width:850px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (min-width:601px) and (max-width:1024px) {
+  .hero { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:24px; align-items:center; }
+  h1 { font-size:clamp(36px,5.3vw,54px); }
+  .actions { grid-template-columns:minmax(0,1fr); max-width:310px; }
+  .actions a { min-height:46px; }
+  #demo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; }
+  #demo>.demo-copy { grid-column:1; grid-row:1; }
+  #demo>video { grid-column:2; grid-row:1; }
+  h2 { font-size:clamp(26px,4.2vw,32px); }
+  footer nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (hover:none) and (max-width:1024px) {
+  .tabs button:not([aria-pressed=true]):hover { background:#fffaf7; color:#654259; }
+}
+
 </style>
 <header><a class="name" href="#"><img width="48" height="48" src="media/Pipqu.png" alt="">Pipqu</a><nav><a href="#demo">Xem thử</a><a href="#faq">Trợ giúp</a><a href="Pipqu-0.9.5/HuongDan.txt">Hướng dẫn</a></nav></header>
 <main><section class="hero"><div><div class="eyebrow">Windows x64　 /　 <span data-download-version>0.9.5 Beta</span></div>
@@ -11,9 +84,9 @@
 <p>Chọn một trong 12 nhân vật, nói vài câu và đưa hình vào OBS. Pipqu chạy ngay trên máy, chỉ cần micro.</p>
 <div class="actions"><a class="primary" id="setup" href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases/download/v0.9.5/Pipqu-0.9.5-Setup.exe">Tải bản cài đặt ↓</a><a id="portable" href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases/download/v0.9.5/Pipqu-0.9.5-Portable.zip">Bản portable</a></div>
 <small id="package-note">Khoảng 54 MiB · Bản thử nghiệm chưa ký số</small></div>
-<div class="preview"><img id="shot" src="media/0.9.5/page0.png" alt="Phòng phát Pipqu 0.9.5: chọn nhân vật, biểu cảm và micro" width="960" height="704" style="height:auto"><div class="tabs" aria-label="Ảnh chụp giao diện">
-<button data-id="0" aria-pressed="true">Phòng phát</button><button data-id="1" aria-pressed="false">Âm thanh</button><button data-id="3" aria-pressed="false">Phím tắt</button><button data-id="8" aria-pressed="false">Chế độ tối</button></div></div></section>
-<section id="demo"><video controls preload="none" poster="media/0.9.5/page8.png" src="media/0.9.5/Pipqu-demo.mp4" aria-label="Minh họa Pipqu không có âm thanh"></video><div><div class="eyebrow">32 giây cùng Pipqu</div><h2>Gọn gàng khi lên hình</h2><p>Đưa riêng cửa sổ Pipqu • Output vào OBS rồi ẩn bảng điều khiển xuống khay hệ thống. Khóa vị trí để tránh kéo nhầm trong lúc chơi game.</p><small>Video minh họa dùng tín hiệu giọng nói mô phỏng.</small></div></section>
+<div class="preview"><img id="shot" src="media/0.9.5/page0.png" alt="Phòng phát Pipqu 0.9.5: chọn nhân vật, biểu cảm và micro" width="960" height="704" style="height:auto"><div class="tabs" role="group" aria-label="Ảnh chụp giao diện">
+<button data-id="0" aria-pressed="true">Phòng phát</button><button data-id="1" aria-pressed="false">Âm thanh</button><button data-id="3" aria-pressed="false">Phím tắt</button><button data-id="8" aria-pressed="false">Chế độ tối</button></div><a class="open-shot" id="open-shot" href="media/0.9.5/page0.png" target="_blank" rel="noopener" aria-label="Mở ảnh giao diện kích thước đầy đủ trong thẻ mới">Mở ảnh lớn ↗</a></div></section>
+<section id="demo"><div class="demo-copy"><div class="eyebrow">32 giây cùng Pipqu</div><h2>Gọn gàng khi lên hình</h2><p>Đưa riêng cửa sổ Pipqu • Output vào OBS rồi ẩn bảng điều khiển xuống khay hệ thống. Khóa vị trí để tránh kéo nhầm trong lúc chơi game.</p><small>Video minh họa dùng tín hiệu giọng nói mô phỏng.</small></div><video controls playsinline preload="none" poster="media/0.9.5/page8.png" src="media/0.9.5/Pipqu-demo.mp4" aria-label="Minh họa Pipqu không có âm thanh"></video></section>
 <section id="faq"><h2>Câu hỏi thường gặp</h2>
 <details open><summary>Cần camera hay tài khoản không?</summary><p>Chỉ cần micro. Pipqu đo mức âm thanh trong bộ nhớ, không ghi âm hoặc gửi âm thanh lên mạng.</p></details>
 <details><summary>Làm sao để đưa nhân vật lên OBS?</summary><p>Mở cửa sổ phát, thêm Window Capture và chọn Pipqu • Output. Chọn Windows Graphics Capture nếu có. Nếu nền bị đen, chọn nền xanh trong Pipqu và thêm bộ lọc Chroma Key. Để phát cả giọng nói, thêm mic riêng trong OBS.</p></details>
@@ -22,5 +95,5 @@
 <details><summary>Bản 0.9.5 Beta có gì mới?</summary><p>Bản 0.9.5 Beta có hướng dẫn ngay khi mở lần đầu, chuyển nhanh tiếng Việt/English và chọn mic ngay trong phòng phát. Khoảng cách giữa nút bật mic, nguồn âm thanh và thanh ngưỡng đã được chỉnh để dễ thao tác hơn.</p></details>
 <details><summary>Làm sao nhận bản cập nhật mới?</summary><p>Khi mở Pipqu, ứng dụng có thể kiểm tra bản phát hành mới trên GitHub. Nếu có bản mới phù hợp, chọn <strong>Tải cập nhật</strong> để mở trang tải, hoặc <strong>Để sau</strong>. Pipqu không tự cài. Bạn cũng có thể vào Cài đặt → Giới thiệu → Kiểm tra cập nhật, hoặc <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases">xem các bản phát hành</a>.</p></details>
 </section></main><footer><span>Pipqu · <span data-download-version>0.9.5 Beta</span></span><nav><a href="Pipqu-0.9.5/Privacy.txt">Quyền riêng tư</a><a href="Pipqu-0.9.5/Notices.txt">Thư viện</a><a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/issues">Góp ý</a><a id="checksum" href="Pipqu-0.9.5-SHA256SUMS.txt">SHA-256</a></nav></footer>
-<script>const shot=document.querySelector('#shot');document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));shot.src='media/0.9.5/page'+b.dataset.id+'.png';shot.alt='Pipqu 0.9.5: '+b.textContent})</script><script defer src="release.js"></script></html>
+<script>const shot=document.querySelector('#shot');document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));shot.src='media/0.9.5/page'+b.dataset.id+'.png';shot.alt='Pipqu 0.9.5: '+b.textContent;document.querySelector('#open-shot').href=shot.src})</script><script defer src="release.js"></script></html>
 
