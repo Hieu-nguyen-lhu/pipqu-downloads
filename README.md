@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/pipqu.png" width="84" height="84" alt="Pipqu" /></p>
 <h1 align="center">Pipqu</h1>
 <p align="center"><b>Avatar 2D chuyển động theo giọng nói của bạn</b><br/>Windows x64 · Việt / English · Beta</p>
-<p align="center"><a href="https://pipqu.pages.dev/">Trang chủ</a> &nbsp;|&nbsp; Tiếng Việt · <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases">Các bản phát hành</a> &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/issues">Góp ý</a></p>
+<p align="center"><a href="https://pipqu-studio.pages.dev/">Trang chủ</a> &nbsp;|&nbsp; Tiếng Việt · <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases">Các bản phát hành</a> &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/issues">Góp ý</a></p>
 
 Chọn nhân vật, bật mic rồi nói thử một câu: Pipqu đo âm lượng ngay trên máy để avatar mở miệng theo giọng bạn. Cửa sổ phát chỉ chứa nhân vật để bạn đưa vào OBS, không cần webcam hay tài khoản Pipqu.
 
