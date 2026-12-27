@@ -1,7 +1,9 @@
 <p align="center"><img src="assets/pipqu.png" width="84" height="84" alt="Pipqu" /></p>
-<h1 align="center">Pipqu</h1>
+<h1 align="center">Pipqu (Pipqu Studio)</h1>
 <p align="center"><b>A 2D avatar that reacts to your voice</b><br/>Windows x64 · Việt / English · Beta</p>
 <p align="center"><a href="https://pipqu-studio.pages.dev/">Website</a> &nbsp;|&nbsp; <a href="README.md">Tiếng Việt</a> · English &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/releases">Releases</a> &nbsp;|&nbsp; <a href="https://github.com/Hieu-nguyen-lhu/pipqu-downloads/issues">Feedback</a></p>
+
+**Pipqu Studio is a free PNGTuber application for Windows and OBS.** [Vietnamese setup guide](https://pipqu-studio.pages.dev/huong-dan-pngtuber-mien-phi/) · [Watch the demo](https://pipqu-studio.pages.dev/video/).
 
 Pick a character, turn on your microphone and speak. Pipqu measures volume locally to animate your avatar. A separate output window gives OBS just the character, without the controls. No webcam or Pipqu account required.
 

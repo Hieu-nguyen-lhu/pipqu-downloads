@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://pipqu-studio.pages.dev/</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://pipqu-studio.pages.dev/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pipqu-studio.pages.dev/huong-dan-pngtuber-mien-phi/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pipqu-studio.pages.dev/video/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://pipqu-studio.pages.dev/media/0.9.5/page8.png</video:thumbnail_loc>
+      <video:title>Video demo Pipqu Studio – PNGTuber miễn phí cho OBS</video:title>
+      <video:description>Xem 32 giây minh họa Pipqu 0.9.5 Beta: chọn avatar anime, đổi biểu cảm, phản ứng theo tín hiệu micro mô phỏng và cửa sổ phát riêng. Video không có âm thanh.</video:description>
+      <video:content_loc>https://pipqu-studio.pages.dev/media/0.9.5/Pipqu-demo.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-24T16:54:16+07:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
-  <url><loc>https://pipqu-studio.pages.dev/huong-dan-pngtuber-mien-phi/</loc></url>
 </urlset>
